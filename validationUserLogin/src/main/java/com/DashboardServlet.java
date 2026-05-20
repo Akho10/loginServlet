@@ -31,14 +31,16 @@ public class DashboardServlet extends HttpServlet {
 	protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 		HttpSession session = request.getSession(false);
-		String email = (String)session.getAttribute("email");
+		String email = request.getParameter("email");
 		
-		if((session == null) || (email == null)) {
+		
+		if((session == null) || (session.getAttribute("email")== null)) {
 			
-			response.sendRedirect("index.html");
+			response.sendRedirect("login.html");
 			return;
 		}
 		
+		 email = (String)session.getAttribute("email");
 		PrintWriter out = response.getWriter();
 		response.setContentType("text/html");
 		out.println("</br><h2>Welcome to Zep dashboard " + email + "</h2></br></br>");

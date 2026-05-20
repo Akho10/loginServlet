@@ -31,4 +31,14 @@
 <servlet-name>LogoutServlet</servlet-name>
 <url-pattern>/logout</url-pattern>
 </servlet-mapping>
+
+<servlet>
+<servlet-name>LoginPage</servlet-name>
+<servlet-class>com.LoginPage</servlet-class>
+</servlet>
+
+<servlet-mapping>
+<servlet-name>LoginPage</servlet-name>
+<url-pattern>/loginPage</url-pattern>
+</servlet-mapping>
 </web-app>
