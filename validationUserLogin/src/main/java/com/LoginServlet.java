@@ -34,10 +34,12 @@ public class LoginServlet extends HttpServlet {
 		String password = request.getParameter("password");
 		
 		
-		if((email.equals("zepUser"))||(password.equals("@zepPass2"))) {
+		if((email.equals("zepUser@gmail.com"))&& (password.equals("@zepPass2"))) {
 			HttpSession session = request.getSession();
 			session.setAttribute("email",email);
-			RequestDispatcher rd = request.getRequestDispatcher("dashboard");
+			//RequestDispatcher rd = request.getRequestDispatcher("dashboard");
+			//rd.include(request, response);
+			response.sendRedirect("dashboard");
 			return;
 		}
 		
